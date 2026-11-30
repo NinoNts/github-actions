@@ -3,6 +3,13 @@ run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
 on:
   push:
     branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deploy to
+        type: choice
+        options: [dev, prod]
+        default: dev
 jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
